@@ -1,0 +1,151 @@
+/* ============================= GLOBAL STYLING ============================= */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.8;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #0056b3;
+}
+
+/* ============================= BACK LINK ============================= */
+.back-link {
+  display: inline-block;
+  margin: 25px 50px;
+  color: #007bff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  transform: translateX(-5px);
+  color: #0056b3;
+}
+
+/* ============================= NEWS DETAIL ============================= */
+.news-detail {
+  max-width: 900px;
+  margin: 80px auto;
+  background-color: #fff;
+  padding: 50px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  animation: fadeUp 1.2s ease;
+}
+
+.news-detail .meta {
+  color: #888;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.news-detail p {
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+
+/* ============================= QUOTE BOX ============================= */
+.quote-box {
+  border-left: 5px solid #007bff;
+  background-color: #f1f5ff;
+  padding: 25px 30px;
+  margin: 40px 0;
+  font-style: italic;
+  color: #333;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.quote-box span {
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+  color: #007bff;
+  font-weight: 600;
+}
+
+/* ============================= FOOTER ============================= */
+.news-footer {
+  text-align: center;
+  padding: 40px 0;
+  font-size: 0.9rem;
+  color: #777;
+  background-color: #fff;
+  border-top: 1px solid #eee;
+}
+
+/* ============================= ANIMATIONS ============================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================= REVEAL EFFECT ============================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================= RESPONSIVE ============================= */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2rem;
+  }
+
+  .news-detail {
+    padding: 30px;
+  }
+
+  .hero {
+    height: 60vh;
+  }
+}
+
+/* ============================= NEWS PAGE STYLE ============================= */
+.news-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #4b2e00; /* warna cokelat tua */
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.news-detail .meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #b86b00;
+  font-size: 1rem;
+  margin-bottom: 25px;
+}
+
+.news-image {
+  display: block;
+  margin: 0 auto 25px auto;
+  max-width: 90%;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

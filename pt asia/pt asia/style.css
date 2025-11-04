@@ -1,0 +1,596 @@
+/* ========== FONT & RESET ========== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f8f9fb;
+  color: #222;
+  scroll-behavior: smooth;
+}
+
+/* ========== HEADER ========== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 60px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+header .logo img {
+  height: 55px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: #0078ff;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #0078ff;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ========== SLIDER ========== */
+.slider {
+  position: relative;
+  overflow: hidden;
+  height: 90vh;
+  margin-top: 80px;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease, transform 4s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.text-overlay {
+  position: absolute;
+  bottom: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  text-align: center;
+  animation: fadeInUp 1.5s ease;
+}
+
+.text-overlay h1 {
+  font-size: 3rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.text-overlay p {
+  font-size: 1.3rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigasi Slider */
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 2rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  line-height: 45px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.prev:hover,
+.next:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+/* Dots */
+.indicators {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  margin: 0 5px;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.dot.active,
+.dot:hover {
+  background-color: #0078ff;
+}
+
+/* ========== SECTION TITLE ========== */
+section h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #222;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background: #0078ff;
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+/* ========== PROJECT RECORD ========== */
+.record {
+  background: #fff;
+  padding: 80px 10%;
+}
+
+.record-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.record-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.record-stats {
+  flex: 1;
+}
+
+.stats-box {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item h3 {
+  font-size: 2.5rem;
+}
+
+.stat-item p {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.blue {
+  color: #0078ff;
+}
+
+.green {
+  color: #28a745;
+}
+
+.orange {
+  color: #ff8800;
+}
+
+/* ========== BISNIS ========== */
+.business {
+  padding: 80px 10%;
+}
+
+.business-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.business-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.business-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.business-card:hover img {
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.business-card:hover .overlay {
+  opacity: 1;
+}
+
+.overlay-inner h3 {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+/* ==== TEAM SECTION ==== */
+.team-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 0;
+}
+
+.team-member {
+  text-align: center;
+  width: 220px; /* konsisten untuk semua */
+}
+
+.team-photo {
+  width: 220px;
+  height: 280px; /* atur tinggi yang sama */
+  border-radius: 15px; /* sudut lembut */
+  overflow: hidden; /* agar gambar tidak keluar batas */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* isi penuh tanpa distorsi */
+  object-position: center; /* posisikan wajah di tengah */
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.team-photo:hover img {
+  transform: scale(1.05); /* efek zoom halus saat hover */
+}
+
+.team-member h3 {
+  margin-top: 15px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.team-member p {
+  color: #666;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* ========== NEWS ========== */
+.news {
+  padding: 80px 10%;
+  background: #fff;
+}
+
+.news-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.news-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.news-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 20px;
+}
+
+.news-content h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.read-more {
+  color: #0078ff;
+  font-weight: 500;
+}
+
+/* FOOTER */
+.footer {
+  background-color: #0b0b2b;
+  color: white;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Kontainer utama footer */
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 30px 50px; /* beri sedikit ruang dari tepi */
+}
+
+/* Bagian kiri (logo + alamat + kontak) */
+.footer-info {
+  text-align: left; /* tulisan rata kiri */
+  max-width: 500px; /* biar teks nggak melebar ke kanan */
+}
+
+.footer-info p {
+  margin: 4px 0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* Logo di footer */
+.footer-logo {
+  width: 120px; /* pastikan ukuran logo tetap kecil */
+  height: auto;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* Bagian kanan (quick links) */
+.footer-links {
+  text-align: left; /* link juga rata kiri */
+}
+
+.footer-links h4 {
+  margin-bottom: 10px;
+}
+
+.footer-links ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+
+.footer-links ul li {
+  margin: 4px 0;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: white;
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  color: #ff8c00;
+}
+
+/* Baris paling bawah */
+.footer-bottom {
+  background-color: #080826;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ========== SCROLL REVEAL ========== */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#business {
+  padding-bottom: 80px;
+}
+
+#team {
+  padding-top: 80px;
+}
+
+/* ====== HALAMAN BISNIS DETAIL ====== */
+.business-detail {
+  padding: 120px 10%;
+  background-color: #f5f7fa;
+  color: #222;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.business-detail h1 {
+  font-size: 2.5rem;
+  color: #0b3d91;
+  margin-bottom: 10px;
+}
+
+.business-detail p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  color: #444;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #0b3d91;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.back-link:hover {
+  color: #ff6600;
+}
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.gallery-item {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 300px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.gallery-item p {
+  background: #0b3d91;
+  color: white;
+  padding: 10px;
+  font-size: 1rem;
+  margin: 0;
+}
+
+footer {
+  background: #0b0c2a;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body > * {
+  flex-shrink: 0;
+}
+
+main {
+  flex: 1; /* area isi utama agar dorong footer ke bawah */
+}
+
+/* Pastikan footer selalu di bawah */
+footer {
+  margin-top: auto;
+}
+
+
